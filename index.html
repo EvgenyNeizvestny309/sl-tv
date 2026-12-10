@@ -1,8 +1,38 @@
 <!doctype html>
-<html><body style="margin:0;background:#000;overflow:hidden">
-<iframe id="p" style="width:100vw;height:100vh;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin:0; background:#000; overflow:hidden; font-family:sans-serif; }
+  iframe { width:100vw; height:100vh; border:0; }
+  .bar { position:fixed; top:8px; right:8px; z-index:99; display:flex; gap:6px; opacity:0.35; transition:0.2s; }
+  .bar:hover { opacity:1; }
+  .bar a, .bar button {
+    background:#111; color:#fff; border:1px solid #555; border-radius:4px;
+    padding:4px 8px; font-size:12px; cursor:pointer; text-decoration:none;
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button onclick="switchMode()">Зеркало YT</button>
+  <a href="https://accounts.google.com" target="_top">Войти</a>
+</div>
+<iframe id="p" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <script>
 const v = new URLSearchParams(location.search).get('v');
-if (v) document.getElementById('p').src = 'https://www.youtube.com/embed/' + v + '?autoplay=1';
+let mirror = false;
+function load() {
+  if (!v) return;
+  document.getElementById('p').src = mirror
+    ? 'https://inv.nadeko.net/embed/' + v + '?autoplay=1'
+    : 'https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1';
+}
+function switchMode() {
+  mirror = !mirror;
+  load();
+}
+load();
 </script>
-</body></html>
+</body>
+</html>
